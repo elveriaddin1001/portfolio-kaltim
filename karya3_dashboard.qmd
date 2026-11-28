@@ -1,0 +1,62 @@
+---
+title: "East Kalimantan forest-loss & fire indicators"
+format:
+  dashboard:
+    orientation: rows
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| include: false
+# Jalankan dulu R/02_karya3_trends.R supaya tabel dan grafik di output/ tersedia.
+library(readr); library(dplyr); library(knitr)
+ind    <- read_csv("output/tables/k3_proposed_indicators.csv", show_col_types = FALSE)
+trends <- read_csv("output/tables/k3_trends_by_district.csv", show_col_types = FALSE)
+dq     <- read_csv("output/tables/k3_data_quality.csv", show_col_types = FALSE)
+```
+
+## Row {height=45%}
+
+### Province {width=55%}
+
+![](output/figures/k3_province_annual.png)
+
+### Trend ranking {width=45%}
+
+![](output/figures/k3_trend_ranking.png)
+
+## Row {height=55%}
+
+### Districts
+
+![](output/figures/k3_district_small_multiples.png)
+
+### Proposed monitoring indicators
+
+```{r}
+ind |> select(indicator, frequency, baseline_2021_2025, quality_note) |> kable()
+```
+
+## Row
+
+### Trend tests (Mann-Kendall, Sen's slope)
+
+```{r}
+trends |>
+  mutate(across(c(tau, p_value), \(x) round(x, 3)), sen_slope = round(sen_slope)) |>
+  select(window, kab, tau, p_value, sen_slope, direction) |>
+  arrange(window, desc(sen_slope)) |> kable()
+```
+
+### Data quality
+
+```{r}
+kable(dq)
+```
+
+::: {.callout-note}
+Independent project · desk-based · public data. Tree cover loss is not the same as deforestation: it includes selective logging, plantation harvest and fire. Global Forest Change methods were updated over the period, so long-run trends should be read with care.
+:::
