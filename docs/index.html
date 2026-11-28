@@ -61,6 +61,36 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 @media(max-width:800px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.meter .row{grid-template-columns:6.5em minmax(0,1fr) 5.5em}}
 @media(prefers-reduced-motion:no-preference){.road{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+.mosaic{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:6/5;min-height:300px}
+.mosaic button{all:unset;cursor:zoom-in;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px #0005}
+.mosaic button:first-child{grid-row:1/3}
+.mosaic img,.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.mosaic button:hover img,.gallery button:hover img{transform:scale(1.05)}
+.mosaic figcaption,.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:22px 10px 8px;font-size:13px;line-height:1.3;color:#fff;background:linear-gradient(transparent,#000b)}
+.mosaic button:focus-visible,.gallery button:focus-visible{outline:3px solid var(--road);outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:18px 0 26px}
+.gallery button{all:unset;cursor:zoom-in;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,760px);width:100%;color:#fff}
+dialog.lb::backdrop{background:#071510e6}
+dialog.lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:10px;background:#000}
+dialog.lb .bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+dialog.lb .bar p{flex:1;margin:0;font-size:15px;color:#dfeae3}
+dialog.lb button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid #5b8a73;background:#15382b;color:#eef5ef;font:600 18px system-ui;cursor:pointer}
+.mapwrap{position:relative;background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px}
+.mapwrap canvas{width:100%;height:auto;display:block;touch-action:manipulation}
+.tip{position:absolute;pointer-events:none;background:#13231bf0;color:#eef5ef;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .12s;z-index:2}
+.tip.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chips button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px "Source Sans 3",system-ui;cursor:pointer}
+.chips button i{width:11px;height:11px;border-radius:3px;background:var(--c);border:1px solid #0002}
+.chips button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.chips button.mode[aria-pressed=true]{background:var(--forest);color:#eef5ef;border-color:var(--forest)}
+.chips button.mode[aria-pressed=false]{text-decoration:none;opacity:1}
+.chartwrap{position:relative}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.mosaic img,.gallery img{transition:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 
@@ -76,11 +106,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
     <a class="ghost" href="https://www.linkedin.com/in/elveri-addin-amrulloh-1a36a7322">LinkedIn</a>
     <a class="ghost" href="https://github.com/elveriaddin1001/portfolio-kaltim">GitHub</a>
    </div>
-   <p class="note" style="color:#a9c4b4;margin-top:14px">elveriaddinamrulloh@mail.ugm.ac.id</p>
+   <p class="note" style="color:#a9c4b4;margin-top:14px">elveriaddinamrulloh@mail.ugm.ac.id · Field photos are my own, from the thesis survey (Oct 2026).</p>
   </div>
   <div>
-   <div class="fig heromap"><svg id="hero" role="img" aria-label="Illustration: forest canopy crossed by a haul-road network under a hexagon survey grid"></svg></div>
-   <div class="legend"><span><i class="sw" style="background:var(--road)"></i>Haul roads (Work 1)</span><span><i class="sw" style="background:#9ccbb0"></i>Hexagon survey grid (Work 2)</span><span>Illustration, not real data</span></div>
+   <div class="mosaic" data-gallery>
+    <button data-i="0" aria-label="Open photo: main haul road"><img src="img/field-main-road.jpg" alt="Freshly opened main haul road through lowland dipterocarp forest" width="388" height="442"><figcaption>Main haul road, survey area</figcaption></button>
+    <button data-i="3" aria-label="Open photo: measuring corridor width"><img src="img/field-width-transect.jpg" alt="Surveyor stretching a tape across a road corridor between standing trees" width="387" height="442"><figcaption>Measuring corridor width</figcaption></button>
+    <button data-i="2" aria-label="Open photo: log landing"><img src="img/field-log-landing.jpg" alt="Logs stacked on both sides of a haul road at a log landing" width="381" height="442"><figcaption>Log landing (TPn)</figcaption></button>
+   </div>
   </div>
  </div>
 </header>
@@ -97,6 +130,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
  <h2>Road density, not road width, keeps logging emissions above baseline</h2>
  <p class="lead">In three test plots (~252 ha) of a natural-forest concession in Berau, East Kalimantan, I measured haul-road corridors on the ground and am testing whether a deep-learning model on free Sentinel-1/2 imagery can take over the length part of that monitoring.</p>
  <div class="stats" id="w1stats"></div>
+ <h3>From the field</h3>
+ <div class="gallery" data-gallery>
+  <figure style="margin:0"><button data-i="0" aria-label="Open photo 1"><img src="img/field-main-road.jpg" alt="Main haul road" loading="lazy" width="388" height="442"><figcaption>Main road: wide, cleared corridor</figcaption></button></figure>
+  <figure style="margin:0"><button data-i="1" aria-label="Open photo 2"><img src="img/field-branch-road.jpg" alt="Newly opened branch road" loading="lazy" width="387" height="442"><figcaption>New branch road</figcaption></button></figure>
+  <figure style="margin:0"><button data-i="2" aria-label="Open photo 3"><img src="img/field-log-landing.jpg" alt="Log landing with stacked logs" loading="lazy" width="381" height="442"><figcaption>Log landing (TPn)</figcaption></button></figure>
+  <figure style="margin:0"><button data-i="3" aria-label="Open photo 4"><img src="img/field-width-transect.jpg" alt="Measuring corridor width with a tape" loading="lazy" width="387" height="442"><figcaption>Width transect, stem to stem</figcaption></button></figure>
+  <figure style="margin:0"><button data-i="4" aria-label="Open photo 5"><img src="img/field-gps-averaging.jpg" alt="Handheld GPS held up on a haul road, screen blurred" loading="lazy" width="385" height="442"><figcaption>GPS position averaging</figcaption></button></figure>
+ </div>
  <div class="two">
   <div>
    <h3>Field HAUL against the VMD0047 baseline</h3>
@@ -126,10 +167,16 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 
 <section class="band" id="work2" style="background:var(--paper)"><div class="wrap">
  <span class="label">Work 2 · Independent project · desk-based · public data · November 2026</span>
- <h2>New loss clusters are forming in the east while the interior stays cold</h2>
+ <h2>New loss clusters are forming in Kutai Timur and Berau while the interior stays cold</h2>
  <div class="two">
-  <div class="mapbox">
-   <img src="hotspots_map_hex25.jpg" alt="Map of East Kalimantan, 5,024 hexagons of 25 km² classified by emerging hot spot pattern of tree cover loss, 2001–2025" width="880" height="990" loading="lazy" style="width:100%;height:auto">
+  <div>
+   <div class="chips" id="k2chips" role="group" aria-label="Show or hide patterns"></div>
+   <div class="mapwrap" id="k2wrap">
+    <canvas id="k2map" width="880" height="990" role="img" aria-label="Interactive map of East Kalimantan, 5,024 hexagons of 25 km² classified by emerging hot spot pattern of tree cover loss, 2001–2025"></canvas>
+    <div class="tip" id="k2tip"></div>
+    <noscript><img src="hotspots_map_hex25.jpg" alt="Static map of emerging hot spots" style="width:100%"></noscript>
+   </div>
+   <p class="note" style="margin-top:6px">Tap a pattern to hide it; hover or tap a hexagon for its pattern and district. <a href="hotspots_map_hex25.jpg">Static map</a>.</p>
   </div>
   <div>
    <p class="lead">Getis-Ord Gi* for every year of tree cover loss, a Mann-Kendall trend on each hexagon's Gi* series, and Esri's emerging-hot-spot rules, all in R.</p>
@@ -149,8 +196,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
  <span class="label">Work 3 · Independent project · reproducible R workflow · November 2026</span>
  <h2>East Kalimantan lost 3.25 million ha of tree cover in 25 years, and loss is rising again</h2>
  <p class="lead">A data-quality check, Mann-Kendall and Sen's slope trend tests for ten districts, and a set of monitoring indicators with 2021–2025 baselines.</p>
- <div class="fig chart"><svg id="annual" role="img" aria-label="Bar chart of annual tree cover loss in East Kalimantan 2001–2025, split into primary forest and other tree cover"></svg></div>
- <div class="legend" style="color:var(--mute)"><span><i class="sw" style="background:var(--forest);height:10px"></i>Primary forest</span><span><i class="sw" style="background:#9fbfa9;height:10px"></i>Other tree cover</span><span>Thousand ha per year</span></div>
+ <div class="chips" role="group" aria-label="Chart series"><button class="mode" data-m="loss" aria-pressed="true">Tree cover loss</button><button class="mode" data-m="fire" aria-pressed="false">Fire detections (FIRMS)</button></div>
+ <div class="chartwrap"><div class="tip" id="anTip"></div><div class="fig chart"><svg id="annual" role="img" aria-label="Bar chart of annual tree cover loss in East Kalimantan 2001–2025, split into primary forest and other tree cover"></svg></div></div>
+ <div class="legend" id="anLegend" style="color:var(--mute)"><span><i class="sw" style="background:var(--forest);height:10px"></i>Primary forest</span><span><i class="sw" style="background:#9fbfa9;height:10px"></i>Other tree cover</span><span>Thousand ha per year</span></div>
  <div class="two" style="margin-top:24px">
   <div>
    <h3>Trend by district (tree cover loss, ha/yr)</h3>
@@ -213,7 +261,7 @@ const bring=[
  ['Spatial analysis','Sentinel-1/2 fusion, deep-learning road mapping, Getis-Ord hot spots on hexagon grids.','Works 1–2'],
  ['Data analysis in R','Reproducible trend tests, data-quality reports and indicator tables.','Works 2–3'],
  ['Field and carbon methods','VMD0047 transects, GPS tracking, HAUL and emission estimates with uncertainty.','Work 1'],
- ['Evidence and communication','Literature and policy review, a two-page brief in Bahasa Indonesia.','Work 4, brief']];
+ ['Evidence and communication','Literature and policy review, a three-page brief in Bahasa Indonesia.','Work 4, brief']];
 document.getElementById('bringCards').innerHTML=bring.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><div class="to">${esc(b[2])}</div></div>`).join('');
 
 const w1=[['21.5 m','Main-road corridor width (±1.7, n=15)'],['14.5 m','Branch-road corridor width (±0.6, n=40)'],['20.5 m/ha','Road density in test plots'],['55','Width transects in 3 days']];
@@ -225,20 +273,35 @@ document.getElementById('haulMeter').innerHTML=haul.map(h=>`<div class="row"><sp
 const years=Array.from({length:25},(_,i)=>2001+i);
 const total=[45.7,57.3,36.6,71.3,66.6,128.3,122.0,105.4,211.4,107.2,182.2,255.8,147.6,211.5,183.2,313.4,133.8,147.4,131.9,91.7,74.0,61.5,134.1,110.4,122.4];
 const prim=[6.4,13.3,12.2,18.9,17.1,26.4,22.2,15.1,41.6,23.5,42.0,65.4,43.1,63.0,50.0,64.2,34.6,49.7,40.4,21.3,17.3,17.1,29.9,26.3,29.4];
-const svgA=document.getElementById('annual');
+const fire=[2121,17631,5791,21175,6233,18212,6565,3598,16547,4929,6376,7788,6350,12882,34292,6065,2844,8047,18638,4299,1774,1858,12500,10940,5405];
+const svgA=document.getElementById('annual'),anTip=document.getElementById('anTip'),anLeg=document.getElementById('anLegend');
+let mode='loss';
 const drawA=()=>{const W=svgA.clientWidth,H=svgA.clientHeight;if(!W)return;
- const m={l:44,r:10,t:16,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,max=350,bw=iw/years.length;
+ const m={l:48,r:10,t:22,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,bw=iw/years.length;
+ const fireK=fire.map(v=>v/1000),max=mode==='loss'?350:36,ticks=mode==='loss'?[0,100,200,300]:[0,10,20,30];
  const y=v=>m.t+ih-v/max*ih;let g='';
- for(const t of [0,100,200,300]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t}</text>`}
+ const b0=m.l+20*bw;g+=`<rect x="${b0}" y="${m.t}" width="${5*bw}" height="${ih}" fill="var(--roadsoft)" opacity=".7"/><text x="${b0+5*bw/2}" y="${m.t-6}" text-anchor="middle" font-size="12" fill="var(--mute)">baseline 2021–25</text>`;
+ for(const t of ticks){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t}</text>`}
  years.forEach((yr,i)=>{const x=m.l+i*bw+bw*.14,w=bw*.72;
-  g+=`<rect x="${x}" y="${y(total[i])}" width="${w}" height="${y(prim[i])-y(total[i])}" fill="#9fbfa9"><title>${yr}: ${total[i]} thousand ha (${prim[i]} in primary forest)</title></rect>`;
-  g+=`<rect x="${x}" y="${y(prim[i])}" width="${w}" height="${m.t+ih-y(prim[i])}" fill="var(--forest)"/>`;
+  if(mode==='loss'){g+=`<rect class="bar" data-i="${i}" x="${x}" y="${y(total[i])}" width="${w}" height="${y(prim[i])-y(total[i])}" fill="#9fbfa9"/><rect class="bar" data-i="${i}" x="${x}" y="${y(prim[i])}" width="${w}" height="${m.t+ih-y(prim[i])}" fill="var(--forest)"/>`}
+  else{g+=`<rect class="bar" data-i="${i}" x="${x}" y="${y(fireK[i])}" width="${w}" height="${m.t+ih-y(fireK[i])}" fill="var(--road)"/>`}
+  g+=`<rect class="hit" data-i="${i}" x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
   const show=W<520?(yr%8===1):(yr%4===1||yr===2025);
   if(show)g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}</text>`});
- const pk=15,px=m.l+pk*bw+bw/2;
- g+=`<text x="${px}" y="${y(total[pk])-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">313k ha</text>`;
- svgA.innerHTML=g};
+ const pk=mode==='loss'?15:14,v=mode==='loss'?'313k ha':'34.3k',px=m.l+pk*bw+bw/2;
+ g+=`<text x="${px}" y="${y(mode==='loss'?total[pk]:fireK[pk])-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${v}</text>`;
+ svgA.innerHTML=g;
+ anLeg.innerHTML=mode==='loss'?'<span><i class="sw" style="background:var(--forest);height:10px"></i>Primary forest</span><span><i class="sw" style="background:#9fbfa9;height:10px"></i>Other tree cover</span><span>Thousand ha per year</span>':'<span><i class="sw" style="background:var(--road);height:10px"></i>Active-fire detections, all months</span><span>Thousands per year · detections ≠ burned area</span>'};
 const roA=new ResizeObserver(drawA);roA.observe(svgA);
+const showAn=e=>{const t=e.target.closest('[data-i]');if(!t){anTip.classList.remove('on');return}
+ const i=+t.dataset.i,box=svgA.getBoundingClientRect(),wrap=svgA.parentNode.parentNode.getBoundingClientRect(),r=t.getBoundingClientRect();
+ anTip.innerHTML=mode==='loss'?`<b>${years[i]}</b> · ${total[i].toFixed(1)}k ha lost<br>${prim[i].toFixed(1)}k ha in primary forest (${Math.round(prim[i]/total[i]*100)}%)`:`<b>${years[i]}</b> · ${fire[i].toLocaleString('en-US')} fire detections`;
+ anTip.style.left=(r.left+r.width/2-wrap.left)+'px';anTip.style.top=(Math.min(e.clientY,box.bottom-40)-wrap.top)+'px';anTip.classList.add('on');
+ svgA.querySelectorAll('.bar').forEach(b=>b.style.opacity=b.dataset.i==i?1:.45)};
+svgA.addEventListener('pointermove',showAn);svgA.addEventListener('pointerdown',showAn);
+svgA.addEventListener('pointerleave',()=>{anTip.classList.remove('on');svgA.querySelectorAll('.bar').forEach(b=>b.style.opacity=1)});
+document.querySelectorAll('button.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('button.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));drawA()}));
+
 
 const trends=[['Berau',454,false,-1046,false],['Kutai Barat',470,true,-2210,false],['Kutai Kartanegara',239,false,-2294,false],['Kutai Timur',751,false,-3571,false],['Mahakam Ulu',78,true,-398,false],['Paser',-20,false,-401,false],['Penajam Paser Utara',-11,false,-798,true],['Samarinda',22,true,-152,true],['Balikpapan',9,false,-22,false],['Bontang',3,false,-11,false]];
 const fmt=(v,s)=>{const t=(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-US');const cls=v>0?'up':'down';return s?`<b class="${cls}">${t}</b>`:`<span>${t}</span>`};
@@ -253,22 +316,60 @@ document.getElementById('povRows').innerHTML=pov.map(r=>`<tr><td>${esc(r[0])}</t
 const tools=[['Remote sensing','Google Earth Engine, Sentinel-1/2, Hansen GFC, FIRMS'],['GIS','QGIS, ArcGIS Pro and ArcMap (coursework)'],['Programming','Python (PyTorch) in Google Colab; R (sf, sfdep, tidyverse, trend, Quarto)'],['Field','Garmin GPS, systematic transects, VMD0047 HAUL protocol, forest inventory']];
 document.getElementById('toolCards').innerHTML=tools.map(t=>`<div class="card"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('');
 
-/* hero illustration: canopy, haul roads, hexagon grid (illustrative) */
-const svgH=document.getElementById('hero');
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const drawH=()=>{const W=svgH.clientWidth,H=svgH.clientHeight;if(!W)return;seed=7;let g=`<rect width="${W}" height="${H}" fill="#1d4a37"/>`;
- const greens=['#2f6b4f','#3a7a5a','#285f45','#46875f','#336f52'];
- for(let i=0;i<Math.round(W*H/900);i++){const x=rnd()*W,y=rnd()*H,r=8+rnd()*16;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${greens[i%5]}" opacity=".9"/><circle cx="${(x-r*.25).toFixed(1)}" cy="${(y-r*.25).toFixed(1)}" r="${(r*.45).toFixed(1)}" fill="#5c9a72" opacity=".35"/>`}
- const P=(a)=>a.map(p=>`${(p[0]*W).toFixed(1)},${(p[1]*H).toFixed(1)}`).join(' ');
- const main=[[0,.62],[.18,.58],[.34,.66],[.52,.55],[.7,.6],[.86,.48],[1,.5]];
- const branches=[[[.34,.66],[.38,.82],[.33,1]],[[.52,.55],[.5,.38],[.58,.2],[.55,0]],[[.7,.6],[.78,.78],[.92,.9]],[[.18,.58],[.14,.4],[.24,.22]],[[.86,.48],[.9,.3]]];
- const road=(pts,w)=>`<polyline class="road" points="${P(pts)}" fill="none" stroke="#8a4a1f" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><polyline class="road" points="${P(pts)}" fill="none" stroke="#c8692a" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- g+=road(main,7);branches.forEach(b=>g+=road(b,4));
- [[.52,.55],[.7,.6],[.34,.66]].forEach(p=>g+=`<rect x="${(p[0]*W-9).toFixed(1)}" y="${(p[1]*H-14).toFixed(1)}" width="18" height="12" rx="2" fill="#e6b48a"/>`);
- const s=Math.max(26,W/14),dx=1.5*s,dy=Math.sqrt(3)*s;let hex='';
- for(let c=0;c*dx<W+s;c++)for(let r=0;r*dy<H+dy;r++){const cx=c*dx,cy=r*dy+(c%2?dy/2:0);const pts=[0,1,2,3,4,5].map(k=>`${(cx+s*Math.cos(k*Math.PI/3)).toFixed(1)},${(cy+s*Math.sin(k*Math.PI/3)).toFixed(1)}`).join(' ');const hot=(c*7+r*3)%11===0;hex+=`<polygon points="${pts}" fill="${hot?'#c51b8a':'none'}" fill-opacity="${hot?.28:0}" stroke="#9ccbb0" stroke-opacity=".45" stroke-width="1"/>`}
- g+=hex;svgH.innerHTML=g};
-const roH=new ResizeObserver(drawH);roH.observe(svgH);
+/* Work 2: interactive emerging-hot-spot map (25 km² hexagons) */
+(async()=>{const cv=document.getElementById('k2map');if(!cv)return;
+ let D;try{D=await (await fetch('k2data.json')).json()}catch(e){cv.replaceWith(Object.assign(document.createElement('img'),{src:'hotspots_map_hex25.jpg',alt:'Static map of emerging hot spots',style:'width:100%'}));return}
+ const P={C:['New hot spot','#7a0177'],B:['Consecutive hot spot','#c51b8a'],F:['Sporadic hot spot','#f4a582'],E:['Oscillating hot spot','#d8b2dc'],G:['Sporadic, not in final year','#dedede'],A:['Cold spot','#4393c3'],D:['No pattern detected','#f7f7f7']};
+ const NC=124,DX=4653,DY=5372.8,S=3102;const cells=[];for(const [,v,n] of D.rle.matchAll(/([.A-G])(\d*)/g))for(let k=0;k<(n?+n:1);k++)cells.push(v);
+ const hx=[];let j=0;cells.forEach((v,i)=>{if(v==='.')return;const r=Math.floor(i/NC),c=i%NC;hx.push({v,x:c*DX,y:r*DY/2,d:D.kab[+D.dist[j++]].n})});
+ const cnt={};hx.forEach(h=>cnt[h.v]=(cnt[h.v]||0)+1);
+ const on=Object.fromEntries(Object.keys(P).map(k=>[k,true]));
+ const chips=document.getElementById('k2chips');
+ chips.innerHTML=Object.entries(P).map(([k,[n,c]])=>`<button data-k="${k}" aria-pressed="true" style="--c:${c}"><i></i>${n} · ${cnt[k].toLocaleString('en-US')}</button>`).join('')+`<button data-k="hot" class="mode" aria-pressed="false">Only new &amp; consecutive</button>`;
+ const xs=hx.map(h=>h.x),ys=hx.map(h=>h.y),minX=Math.min(...xs)-S*1.2,maxX=Math.max(...xs)+S*1.2,minY=Math.min(...ys)-S*1.2,maxY=Math.max(...ys)+S*1.2;
+ const ctx=cv.getContext('2d');let sc,hov=null;
+ const fit=()=>{const w=cv.clientWidth,dpr=devicePixelRatio||1,h=w*(maxY-minY)/(maxX-minX);cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);sc=w/(maxX-minX);ctx.setTransform(dpr,0,0,dpr,0,0);draw()};
+ const X=x=>(x-minX)*sc,Y=y=>(maxY-y)*sc;
+ const hexPath=h=>{ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx[k?'lineTo':'moveTo'](X(h.x+S*Math.cos(a)),Y(h.y+S*Math.sin(a)))}ctx.closePath()};
+ const order='DAGEFBC';
+ const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.lineWidth=.6;for(const k of order){if(!on[k])continue;ctx.fillStyle=ctx.strokeStyle=P[k][1];for(const h of hx)if(h.v===k){hexPath(h);ctx.fill();ctx.stroke()}}
+  ctx.strokeStyle='#2e3a33';ctx.lineWidth=.8;
+  for(const kb of D.kab)for(const r of kb.r){ctx.beginPath();r.forEach(([px,py],i)=>ctx[i?'lineTo':'moveTo'](X(px*100),Y(py*100)));ctx.closePath();ctx.stroke()}
+  if(hov){hexPath(hov);ctx.lineWidth=2.5;ctx.strokeStyle='#111';ctx.stroke()}};
+ // boundary coords are offsets from the same grid origin, in 100 m units
+ const tip=document.getElementById('k2tip'),wrap=document.getElementById('k2wrap');
+ const pick=e=>{const b=cv.getBoundingClientRect(),ux=(e.clientX-b.left)/sc+minX,uy=maxY-(e.clientY-b.top)/sc;let best=null,bd=S*S;
+  for(const h of hx){if(!on[h.v])continue;const d=(h.x-ux)**2+(h.y-uy)**2;if(d<bd){bd=d;best=h}}return best};
+ const move=e=>{const h=pick(e);if(h!==hov){hov=h;draw()}
+  if(!h){tip.classList.remove('on');return}const b=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  tip.innerHTML=`<b>${P[h.v][0]}</b><br>${h.d}`;tip.style.left=(e.clientX-w.left)+'px';tip.style.top=(e.clientY-w.top)+'px';tip.classList.add('on')};
+ cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+ cv.addEventListener('pointerleave',()=>{hov=null;tip.classList.remove('on');draw()});
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k==='hot'){const pressed=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',pressed);Object.keys(on).forEach(k=>on[k]=pressed?(k==='C'||k==='B'):true)}
+  else{on[b.dataset.k]=!on[b.dataset.k];chips.querySelector('[data-k=hot]').setAttribute('aria-pressed','false')}
+  chips.querySelectorAll('button[data-k]:not([data-k=hot])').forEach(x=>x.setAttribute('aria-pressed',on[x.dataset.k]));draw()});
+ new ResizeObserver(fit).observe(cv);
+})();
+
+/* Lightbox for field photos */
+const photos=[['img/field-main-road.jpg','Main haul road in the survey area. Main-road corridors averaged 21.5 m (n = 15).'],['img/field-branch-road.jpg','Newly opened branch road. Branch corridors averaged 14.5 m (n = 40) and make up most of total road length.'],['img/field-log-landing.jpg','Log landing (TPn) beside a haul road, recorded in the landing census.'],['img/field-width-transect.jpg','Measuring corridor width stem to stem on a systematic transect (VMD0047 protocol).'],['img/field-gps-averaging.jpg','Averaging a GPS position at a transect point. Screen blurred to protect the location.']];
+const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<img alt=""><div class="bar"><button data-d="-1" aria-label="Previous photo">‹</button><p></p><button data-d="1" aria-label="Next photo">›</button><button data-x aria-label="Close">✕</button></div>';document.body.append(lb);
+let cur=0;const showP=i=>{cur=(i+photos.length)%photos.length;lb.querySelector('img').src=photos[cur][0];lb.querySelector('img').alt=photos[cur][1];lb.querySelector('p').textContent=`${cur+1}/${photos.length} · ${photos[cur][1]}`};
+document.querySelectorAll('[data-gallery] button').forEach(b=>b.addEventListener('click',()=>{showP(+b.dataset.i);lb.showModal()}));
+lb.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.d)showP(cur+ +b.dataset.d);else if(b?.hasAttribute('data-x')||e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showP(cur+1);if(e.key==='ArrowLeft')showP(cur-1)});
+
+/* Reveal on scroll and count-up for headline numbers */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  el.querySelectorAll?.('.stat b').forEach(b=>{const m=b.textContent.match(/^([\d.,]+)(.*)$/);if(!m)return;const end=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,t0=performance.now();
+   const step=t=>{const k=Math.min(1,(t-t0)/900),v=end*(1-Math.pow(1-k,3));b.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[2];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:.12});
+ document.querySelectorAll('section .wrap > *, #bringCards .card').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+
 }
 </script>
 </body>
