@@ -38,7 +38,7 @@ Two small, reproducible analyses of tree cover loss in East Kalimantan (10 distr
 
 ## Author
 
-Elveri Addin Amrulloh — Forestry undergraduate, Universitas Gadjah Mada. Contact: elveriaddinamrulloh@mail.ugm.ac.id
+Elveri Addin Amrulloh — Forestry undergraduate, Universitas Gadjah Mada. Contact: elveriaddin206@gmail.com
 
 ## Final run notes (28 Nov 2026)
 
